@@ -43,6 +43,7 @@
             "outline-variant": "rgba(255, 255, 255, 0.12)",
             "primary": "#ffffff",
             "secondary": "#38bdf8",
+            "on-secondary": "#082f49",
             "error": "#f43f5e",
             "warning": "#fbbf24",
             "safe": "#10b981"
@@ -83,52 +84,52 @@
 <body class="h-screen w-screen relative select-none bg-background text-on-surface">
 
 <!-- Top Navigation Bar -->
-<header class="absolute top-0 left-0 right-0 h-14 bg-glass border-b border-outline-variant z-40 flex items-center justify-between px-4 shadow-xl">
+<header class="absolute top-0 left-0 right-0 h-14 bg-glass border-b border-outline-variant z-40 flex items-center justify-between px-2 sm:px-4 shadow-xl gap-2">
   <!-- Left Brand & Status -->
-  <div class="flex items-center gap-3">
+  <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
     <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-secondary to-blue-600 flex items-center justify-center shadow-[0_0_15px_rgba(56,189,248,0.4)]">
       <span class="material-symbols-outlined text-white text-[20px]">explore</span>
     </div>
     <div>
-      <div class="flex items-center gap-2">
-        <h1 id="titleHeader" class="text-sm font-extrabold tracking-wide text-white">MargSetu Command</h1>
-        <span class="bg-secondary/20 text-secondary text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border border-secondary/30">SIH26002</span>
-        <span class="bg-surface-variant text-on-surface-variant text-[10px] font-mono px-1.5 py-0.5 rounded border border-outline-variant">MDoNER GIS</span>
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <h1 id="titleHeader" class="text-xs sm:text-sm font-extrabold tracking-wide text-white whitespace-nowrap">MargSetu Command</h1>
+        <span class="hidden xs:inline-flex bg-secondary/20 text-secondary text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border border-secondary/30">SIH26002</span>
+        <span class="hidden sm:inline-flex bg-surface-variant text-on-surface-variant text-[10px] font-mono px-1.5 py-0.5 rounded border border-outline-variant">MDoNER GIS</span>
       </div>
     </div>
   </div>
 
   <!-- Center Search Bar (Geocodes ANY City / Region worldwide) -->
-  <div class="relative w-96">
-    <span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-[18px]">search</span>
+  <div class="relative flex-1 max-w-[140px] xs:max-w-[200px] sm:max-w-xs md:max-w-md transition-all">
+    <span class="material-symbols-outlined absolute left-2.5 top-2.5 text-on-surface-variant text-[16px] sm:text-[18px]">search</span>
     <input 
       id="globalSearchInput"
       type="text" 
-      placeholder="Search ANY city/sector (e.g. Shillong, Guwahati, Darjeeling, Gangtok)..." 
+      placeholder="Search city/sector..." 
       onkeydown="handleGlobalSearch(event)"
-      class="w-full bg-surface-variant/80 border border-outline-variant rounded-xl pl-9 pr-8 py-1.5 text-xs text-on-surface placeholder:text-on-surface-variant/60 outline-none focus:border-secondary transition-all"
+      class="w-full bg-surface-variant/80 border border-outline-variant rounded-xl pl-8 pr-7 sm:pl-9 sm:pr-8 py-1.5 text-xs text-on-surface placeholder:text-on-surface-variant/60 outline-none focus:border-secondary transition-all"
     />
-    <button onclick="triggerGlobalSearch()" class="absolute right-2 top-2 text-on-surface-variant hover:text-white">
-      <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+    <button onclick="triggerGlobalSearch()" aria-label="Search location" class="absolute right-1 top-1 w-7 h-7 flex items-center justify-center text-on-surface-variant hover:text-white">
+      <span class="material-symbols-outlined text-[16px] sm:text-[18px]">arrow_forward</span>
     </button>
   </div>
 
   <!-- Right Actions & Profile -->
-  <div class="flex items-center gap-3">
-    <button onclick="openTechStackModal()" class="flex items-center gap-1.5 bg-surface-variant hover:bg-surface-variant/80 border border-outline-variant px-3 py-1.5 rounded-xl text-xs font-semibold text-secondary transition-all" title="View Integrated Repositories & Tech Stack">
+  <div class="flex items-center gap-1 sm:gap-3 flex-shrink-0">
+    <button onclick="openTechStackModal()" class="hidden sm:flex items-center gap-1.5 bg-surface-variant hover:bg-surface-variant/80 border border-outline-variant px-3 py-1.5 rounded-xl text-xs font-semibold text-secondary transition-all" title="View Integrated Repositories & Tech Stack">
       <span class="material-symbols-outlined text-[16px]">code</span> Tech Stack Specs
     </button>
-    <button onclick="triggerSyncDown()" class="p-2 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="Sync Live GIS Queue">
-      <span id="syncIcon" class="material-symbols-outlined text-[20px]">sync</span>
+    <button onclick="triggerSyncDown()" class="p-1.5 sm:p-2 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="Sync Live GIS Queue">
+      <span id="syncIcon" class="material-symbols-outlined text-[18px] sm:text-[20px]">sync</span>
     </button>
-    <button onclick="toggleSettingsDrawer()" class="p-2 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="Control Room Settings">
-      <span class="material-symbols-outlined text-[20px]">settings</span>
+    <button onclick="toggleSettingsDrawer()" class="p-1.5 sm:p-2 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="Control Room Settings">
+      <span class="material-symbols-outlined text-[18px] sm:text-[20px]">settings</span>
     </button>
-    <button onclick="toggleNotificationsModal()" class="p-2 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors relative" title="Alerts">
-      <span class="material-symbols-outlined text-[20px]">notifications</span>
+    <button onclick="toggleNotificationsModal()" class="p-1.5 sm:p-2 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors relative" title="Alerts">
+      <span class="material-symbols-outlined text-[18px] sm:text-[20px]">notifications</span>
       <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error animate-ping"></span>
     </button>
-    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-sky-400 to-indigo-500 flex items-center justify-center font-bold text-xs border border-white/20 shadow">
+    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-sky-400 to-indigo-500 flex items-center justify-center font-bold text-[10px] sm:text-xs border border-white/20 shadow">
       MS
     </div>
   </div>
@@ -138,30 +139,30 @@
 <div class="flex h-full pt-14 pb-11 relative overflow-hidden">
   
   <!-- Left Navigation Rail -->
-  <aside class="w-14 bg-glass border-r border-outline-variant z-30 flex flex-col items-center py-4 justify-between">
-    <div class="flex flex-col gap-4">
-      <button onclick="activateRailTab('layers')" class="p-2.5 text-secondary bg-secondary/15 rounded-xl border border-secondary/30 transition-all shadow-[0_0_10px_rgba(56,189,248,0.2)]" title="Map Layers">
-        <span class="material-symbols-outlined text-[20px]">layers</span>
+  <aside class="w-12 sm:w-14 bg-glass border-r border-outline-variant z-30 flex flex-col items-center py-3 sm:py-4 justify-between flex-shrink-0">
+    <div class="flex flex-col gap-3 sm:gap-4">
+      <button onclick="activateRailTab('layers')" class="p-2 sm:p-2.5 text-secondary bg-secondary/15 rounded-xl border border-secondary/30 transition-all shadow-[0_0_10px_rgba(56,189,248,0.2)]" title="Map Layers">
+        <span class="material-symbols-outlined text-[18px] sm:text-[20px]">layers</span>
       </button>
-      <button onclick="activateRailTab('vehicles')" class="p-2.5 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="Vehicle Convoy Telemetry">
-        <span class="material-symbols-outlined text-[20px]">local_shipping</span>
+      <button onclick="activateRailTab('vehicles')" class="p-2 sm:p-2.5 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="Vehicle Convoy Telemetry">
+        <span class="material-symbols-outlined text-[18px] sm:text-[20px]">local_shipping</span>
       </button>
-      <button onclick="activateRailTab('weather')" class="p-2.5 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="Rainfall & Cloudburst Radar">
-        <span class="material-symbols-outlined text-[20px]">thunderstorm</span>
+      <button onclick="activateRailTab('weather')" class="p-2 sm:p-2.5 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="Rainfall & Cloudburst Radar">
+        <span class="material-symbols-outlined text-[18px] sm:text-[20px]">thunderstorm</span>
       </button>
-      <button onclick="activateRailTab('analytics')" class="p-2.5 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="XGBoost Hazard Cutoffs">
-        <span class="material-symbols-outlined text-[20px]">tune</span>
+      <button onclick="activateRailTab('analytics')" class="p-2 sm:p-2.5 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="XGBoost Hazard Cutoffs">
+        <span class="material-symbols-outlined text-[18px] sm:text-[20px]">tune</span>
       </button>
-      <button onclick="activateRailTab('history')" class="p-2.5 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="24h Telemetry Replay">
-        <span class="material-symbols-outlined text-[20px]">history</span>
+      <button onclick="activateRailTab('history')" class="p-2 sm:p-2.5 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="24h Telemetry Replay">
+        <span class="material-symbols-outlined text-[18px] sm:text-[20px]">history</span>
       </button>
     </div>
-    <div class="flex flex-col gap-3">
-      <button onclick="openNewMissionModal()" class="w-10 h-10 rounded-xl bg-secondary text-on-secondary flex items-center justify-center hover:brightness-110 transition-all shadow-[0_0_15px_rgba(56,189,248,0.4)]" title="Compute Safe Bypass Route">
-        <span class="material-symbols-outlined text-[22px]">add</span>
+    <div class="flex flex-col gap-2.5 sm:gap-3">
+      <button onclick="openNewMissionModal()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-secondary text-on-secondary flex items-center justify-center hover:brightness-110 transition-all shadow-[0_0_15px_rgba(56,189,248,0.4)]" title="Compute Safe Bypass Route">
+        <span class="material-symbols-outlined text-[20px] sm:text-[22px]">add</span>
       </button>
       <button onclick="openHelpModal()" class="p-2 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="User Guide">
-        <span class="material-symbols-outlined text-[20px]">help</span>
+        <span class="material-symbols-outlined text-[18px] sm:text-[20px]">help</span>
       </button>
     </div>
   </aside>
@@ -181,11 +182,11 @@
 
       <!-- Map Style Selector -->
       <div>
-        <label class="text-[11px] font-semibold text-on-surface-variant mb-1 block">Vector Map Style</label>
-        <select onchange="changeMapStyle(this.value)" class="w-full bg-surface-variant border border-outline-variant rounded-xl p-2 text-xs text-white outline-none focus:border-secondary cursor-pointer">
+        <label class="text-[11px] font-semibold text-on-surface-variant mb-1 block">Vector / Satellite Map Style</label>
+        <select aria-label="Map style" onchange="changeMapStyle(this.value)" class="w-full bg-surface-variant border border-outline-variant rounded-xl p-2 text-xs text-white outline-none focus:border-secondary cursor-pointer">
           <option value="cyberpunk" selected>Cyberpunk Dark Mode</option>
+          <option value="google_earth">Google Earth 3D Satellite Hybrid</option>
           <option value="voyager">Vivid Colorful Vector</option>
-          <option value="satellite">Satellite Hybrid</option>
         </select>
       </div>
 
@@ -201,19 +202,41 @@
       </div>
 
       <!-- Layer Toggles -->
-      <div class="flex flex-col gap-1.5 pt-1">
-        <label class="flex items-center justify-between px-2 py-1.5 hover:bg-surface-variant/50 rounded-lg cursor-pointer transition-colors">
+      <div class="flex flex-col gap-1.5 pt-1 border-t border-outline-variant/60">
+        <label class="flex items-center justify-between px-2 py-1 hover:bg-surface-variant/50 rounded-lg cursor-pointer transition-colors">
           <span class="text-xs font-medium text-on-surface flex items-center gap-2">
             <span class="material-symbols-outlined text-[16px] text-secondary">alt_route</span> Road Corridors
           </span>
           <input checked class="accent-secondary w-4 h-4 cursor-pointer" id="toggleRoads" type="checkbox" onchange="toggleRoadLayer(this.checked)"/>
         </label>
 
-        <label class="flex items-center justify-between px-2 py-1.5 hover:bg-surface-variant/50 rounded-lg cursor-pointer transition-colors">
+        <label class="flex items-center justify-between px-2 py-1 hover:bg-surface-variant/50 rounded-lg cursor-pointer transition-colors">
           <span class="text-xs font-medium text-on-surface flex items-center gap-2">
             <span class="material-symbols-outlined text-[16px] text-secondary">local_shipping</span> Active Convoys
           </span>
           <input checked class="accent-secondary w-4 h-4 cursor-pointer" id="toggleConvoys" type="checkbox" onchange="toggleConvoyLayer(this.checked)"/>
+        </label>
+
+        <label class="flex items-center justify-between px-2 py-1 hover:bg-surface-variant/50 rounded-lg cursor-pointer transition-colors">
+          <span class="text-xs font-semibold text-emerald-400 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[16px] text-emerald-400">landscape</span> 3D DEM Terrain Mesh
+          </span>
+          <input checked class="accent-emerald-400 w-4 h-4 cursor-pointer" id="toggle3DTerrain" type="checkbox" onchange="toggle3DTerrainElevation(this.checked)"/>
+        </label>
+
+        <div class="px-2 pt-1">
+          <div class="flex justify-between text-[10px] font-mono text-on-surface-variant mb-1">
+            <span>Terrain Elevation Height</span>
+            <span id="exagValDisplay" class="text-emerald-400 font-bold">2.5x</span>
+          </div>
+          <input id="exagSlider" aria-label="Terrain elevation exaggeration" type="range" min="0" max="50" value="25" oninput="updateTerrainExaggeration(this.value)" class="w-full h-1.5 bg-surface-variant rounded-full accent-emerald-400 cursor-pointer"/>
+        </div>
+
+        <label class="flex items-center justify-between px-2 py-1 hover:bg-surface-variant/50 rounded-lg cursor-pointer transition-colors">
+          <span class="text-xs font-medium text-on-surface flex items-center gap-2">
+            <span class="material-symbols-outlined text-[16px] text-rose-400">view_in_ar</span> 3D Hazard Pillars
+          </span>
+          <input checked class="accent-rose-500 w-4 h-4 cursor-pointer" id="toggle3DPillars" type="checkbox" onchange="toggle3DHazardPillars(this.checked)"/>
         </label>
       </div>
     </div>
@@ -222,8 +245,11 @@
     <div class="absolute bottom-16 right-5 z-20 flex items-end gap-3">
       <!-- 2D / 3D Perspective Buttons -->
       <div class="flex flex-col bg-glass border border-outline-variant rounded-2xl overflow-hidden p-1 shadow-2xl gap-1">
-        <button id="btn2D" onclick="setMapPerspective('2d')" class="px-3.5 py-1.5 text-xs font-bold bg-secondary text-on-secondary rounded-xl shadow-md transition-all">2D</button>
-        <button id="btn3D" onclick="setMapPerspective('3d')" class="px-3.5 py-1.5 text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors rounded-xl">3D</button>
+        <button id="btn2D" onclick="setMapPerspective('2d')" class="px-3 py-1 text-xs font-bold bg-secondary text-on-secondary rounded-xl shadow-md transition-all">2D</button>
+        <button id="btn3D" onclick="setMapPerspective('3d')" class="px-3 py-1 text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors rounded-xl">3D</button>
+        <button id="btnOrbit" onclick="toggle3DOrbit()" class="px-3 py-1 text-[11px] font-bold text-secondary hover:text-white transition-all rounded-xl border border-secondary/30 bg-secondary/10 flex items-center justify-center gap-1" title="360° Mountain Camera Orbit">
+          <span class="material-symbols-outlined text-[14px]">3d_rotation</span> Orbit
+        </button>
       </div>
 
       <!-- 24h Telemetry Replay Bar -->
@@ -238,7 +264,7 @@
           </div>
           <div class="relative h-2 bg-surface-variant/80 rounded-full w-full overflow-hidden flex items-center">
             <div id="replayProgress" class="absolute left-0 top-0 h-full bg-secondary rounded-full w-full transition-all"></div>
-            <input id="replaySlider" type="range" min="0" max="24" value="24" class="absolute inset-0 w-full opacity-0 cursor-pointer" oninput="handleReplayScrub(this.value)"/>
+            <input id="replaySlider" aria-label="Hazard replay timeline (hours)" type="range" min="0" max="24" value="24" class="absolute inset-0 w-full opacity-0 cursor-pointer" oninput="handleReplayScrub(this.value)"/>
           </div>
         </div>
       </div>
@@ -308,27 +334,43 @@
           </ul>
         </div>
 
-        <!-- Section 3: FIELD REPORT Card -->
-        <div id="crowdsourceCard" class="bg-[#1c1c20] border border-white/10 p-3.5 rounded-xl flex flex-col gap-3">
+        <!-- Section 3: FIELD REPORT Card (Interactive Land / Street / Terrain Multi-Photo Verification) -->
+        <div id="crowdsourceCard" class="bg-[#1c1c20] border border-white/10 p-3.5 rounded-xl flex flex-col gap-2.5">
           <div class="flex justify-between items-center">
             <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-[18px] text-white">photo_camera</span>
+              <span class="material-symbols-outlined text-[18px] text-secondary">photo_camera</span>
               <span class="text-xs font-bold text-white uppercase tracking-wider">FIELD REPORT</span>
             </div>
-            <span id="reportTimeText" class="text-xs font-mono text-gray-400">12:44 IST</span>
+            <span id="reportTimeText" class="text-[11px] font-mono text-gray-400">12:44 IST</span>
           </div>
 
-          <div class="relative h-36 w-full rounded-lg overflow-hidden border border-white/10">
-            <img id="reportPhotoImg" alt="Landslide field verification photo" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1541888946425-d0fbb186a5b2?auto=format&fit=crop&w=600&q=80"/>
+          <!-- Photo Perspective Selector (Land / Street / Terrain) -->
+          <div class="grid grid-cols-3 gap-1 bg-[#111113] p-1 rounded-lg border border-white/5 text-[10px] font-semibold text-gray-400">
+            <button id="photoTabLand" onclick="switchFieldPhoto('land')" class="py-1 rounded bg-secondary/20 text-secondary border border-secondary/30 transition-all">🏔️ Land</button>
+            <button id="photoTabStreet" onclick="switchFieldPhoto('street')" class="py-1 rounded hover:text-white transition-all">🛣️ Street</button>
+            <button id="photoTabTerrain" onclick="switchFieldPhoto('terrain')" class="py-1 rounded hover:text-white transition-all">⛰️ Terrain</button>
+          </div>
+
+          <!-- Main Field Photo Image Frame -->
+          <div class="relative h-36 w-full rounded-lg overflow-hidden border border-white/10 group cursor-pointer" onclick="openPhotoInspectionModal()">
+            <img id="reportPhotoImg" alt="Landslide field verification photo" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1434394354979-a235cd36269d?auto=format&fit=crop&w=600&q=80"/>
             <div id="reportCoordsBadge" class="absolute bottom-2 left-2 bg-black/85 px-2.5 py-1 rounded-md text-[10px] font-mono text-white border border-white/15 backdrop-blur-sm">
-              25.57°N, 91.88°E
+              27.12°N, 88.50°E
             </div>
             <div id="reportStatusBadge" class="absolute top-2 right-2 bg-amber-500 text-black px-2 py-0.5 rounded text-[10px] font-bold uppercase shadow">
               PENDING
             </div>
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-xs font-bold text-white">
+              <span class="material-symbols-outlined text-[18px]">zoom_in</span> Click to Enlarge EXIF
+            </div>
           </div>
 
-          <div id="reportActionButtons" class="flex gap-3.5 pt-1">
+          <div id="photoCaptionText" class="text-[11px] font-medium text-gray-300 flex items-center justify-between">
+            <span id="photoCategoryLabel" class="text-secondary font-bold">🏔️ Landslide Debris Rockfall</span>
+            <span class="text-gray-400 text-[10px]">Photo #1 of 3</span>
+          </div>
+
+          <div id="reportActionButtons" class="flex gap-2.5 pt-1">
             <button onclick="rejectReport('report_alpha')" class="flex-1 bg-[#2a2a30] hover:bg-[#34343d] text-white py-2 rounded-xl text-xs font-semibold transition-colors">
               Reject
             </button>
@@ -526,6 +568,52 @@
   </div>
 </div>
 
+<!-- Field Photo Inspection Lightbox Modal -->
+<div id="photoInspectionModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-lg hidden p-4">
+  <div class="bg-surface border border-outline-variant w-full max-w-3xl rounded-2xl p-5 shadow-2xl flex flex-col gap-4 max-h-[90vh] overflow-hidden">
+    <div class="flex justify-between items-center border-b border-outline-variant pb-3">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-secondary">center_focus_strong</span>
+        <h3 id="modalPhotoTitle" class="text-sm font-bold text-white uppercase tracking-wider">Field Photo Inspection — Segment Alpha-7</h3>
+      </div>
+      <button onclick="closePhotoInspectionModal()" class="text-on-surface-variant hover:text-white p-1 rounded-lg">
+        <span class="material-symbols-outlined text-[22px]">close</span>
+      </button>
+    </div>
+
+    <!-- Main Lightbox Image Frame -->
+    <div class="relative w-full h-[380px] bg-black rounded-xl overflow-hidden border border-white/10 flex items-center justify-center">
+      <img id="modalPhotoImg" class="max-w-full max-h-full object-contain" src="https://images.unsplash.com/photo-1434394354979-a235cd36269d?auto=format&fit=crop&w=1200&q=80" alt="High Resolution Field Telemetry"/>
+      <div id="modalPhotoTag" class="absolute top-3 left-3 bg-secondary/90 text-black text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md shadow">
+        🏔️ LANDSLIDE ROCKFALL DEBRIS
+      </div>
+      <div id="modalGPSBadge" class="absolute bottom-3 left-3 bg-black/85 text-white font-mono text-[11px] px-3 py-1 rounded-md border border-white/20 backdrop-blur-md">
+        GPS: 27.1200° N, 88.5000° E (Rangpo Slope)
+      </div>
+    </div>
+
+    <!-- EXIF Metadata Bar -->
+    <div class="grid grid-cols-4 gap-2 text-xs font-mono bg-surface-variant/40 p-3 rounded-xl border border-outline-variant">
+      <div>
+        <span class="text-gray-400 block text-[10px] uppercase">Telemetry Timestamp</span>
+        <span id="modalTime" class="text-white font-bold">12:44 IST (Live)</span>
+      </div>
+      <div>
+        <span class="text-gray-400 block text-[10px] uppercase">Device / Driver</span>
+        <span class="text-secondary font-bold">Convoy-01 Fleet PWA</span>
+      </div>
+      <div>
+        <span class="text-gray-400 block text-[10px] uppercase">XGBoost Risk</span>
+        <span id="modalRiskScore" class="text-rose-500 font-bold">84% Critical</span>
+      </div>
+      <div>
+        <span class="text-gray-400 block text-[10px] uppercase">Verification Status</span>
+        <span id="modalVerificationStatus" class="text-amber-400 font-bold">PENDING REVIEW</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
   let map;
   let vehicleMarkers = {};
@@ -533,11 +621,144 @@
   let replayTimer = null;
   let isReplaying = false;
   let activeOSRMRouteCoords = [];
+  let activeCurrentPhotoType = 'land';
+  let activeSelectedSeg = null;
+  let isOrbiting = false;
+  let orbitAnimationFrame = null;
+  let currentExaggeration = 2.5;
+
+  // Multi-Perspective Field Verification Photos (Land / Street / Terrain)
+  const segmentPhotos = {
+    "NH10_SEG_005": {
+      land: {
+        url: "https://images.unsplash.com/photo-1434394354979-a235cd36269d?auto=format&fit=crop&w=1000&q=80",
+        label: "🏔️ Landslide Debris Rockfall",
+        coords: "27.1200° N, 88.5000° E",
+        tag: "CRITICAL DEBRIS BLOCK"
+      },
+      street: {
+        url: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80",
+        label: "🛣️ Rangpo Highway Street View",
+        coords: "27.1180° N, 88.4980° E",
+        tag: "FLOODED MOUNTAIN PASS STREET"
+      },
+      terrain: {
+        url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80",
+        label: "⛰️ High-Angle Ridge DEM Terrain",
+        coords: "27.1220° N, 88.5050° E",
+        tag: "SLOPE INCLINE >32° DEM"
+      }
+    },
+    "NH10_SEG_003": {
+      land: {
+        url: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80",
+        label: "🏔️ Kalimpong Fault Mudslide",
+        coords: "26.8900° N, 88.4700° E",
+        tag: "ACTIVE FAULT MUDFLOW"
+      },
+      street: {
+        url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
+        label: "🛣️ Kalimpong Hill Road Street",
+        coords: "26.8880° N, 88.4680° E",
+        tag: "PAVEMENT EROSION BEND"
+      },
+      terrain: {
+        url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1000&q=80",
+        label: "⛰️ Kalimpong Basin DEM Terrain",
+        coords: "26.8920° N, 88.4720° E",
+        tag: "VALLEY RUNOFF TERRAIN"
+      }
+    },
+    "NH10_SEG_002": {
+      land: {
+        url: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80",
+        label: "🏔️ Teesta Riverbank Erosion",
+        coords: "26.8960° N, 88.4710° E",
+        tag: "SOIL SATURATION DEBRIS"
+      },
+      street: {
+        url: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80",
+        label: "🛣️ Coronation Bridge Approach Street",
+        coords: "26.8940° N, 88.4690° E",
+        tag: "BRIDGE ACCESS PAVEMENT"
+      },
+      terrain: {
+        url: "https://images.unsplash.com/photo-1434394354979-a235cd36269d?auto=format&fit=crop&w=1000&q=80",
+        label: "⛰️ Teesta Gorge Elevation Mesh",
+        coords: "26.8980° N, 88.4730° E",
+        tag: "RIVER GORGE 3D DEM"
+      }
+    },
+    "NH10_SEG_001": {
+      land: {
+        url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80",
+        label: "🏔️ Sevoke Foothill Vegetation Slope",
+        coords: "26.7500° N, 88.4200° E",
+        tag: "STABLE FOOTHILL SLOPE"
+      },
+      street: {
+        url: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=80",
+        label: "🛣️ Siliguri NH10 Entry Highway",
+        coords: "26.7480° N, 88.4180° E",
+        tag: "CLEAR ARTERIAL HIGHWAY"
+      },
+      terrain: {
+        url: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1000&q=80",
+        label: "⛰️ Terai Plain Topography DEM",
+        coords: "26.7520° N, 88.4220° E",
+        tag: "FLAT PLAINS TERRAIN"
+      }
+    },
+    "NH10_SEG_007": {
+      land: {
+        url: "https://images.unsplash.com/photo-1470770903676-69b98201ea1c?auto=format&fit=crop&w=1000&q=80",
+        label: "🏔️ Gangtok Upper Ridge Slope",
+        coords: "27.3300° N, 88.6000° E",
+        tag: "CONVEX RIDGE TERRAIN"
+      },
+      street: {
+        url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80",
+        label: "🛣️ Singtam - Gangtok Pass Street",
+        coords: "27.3280° N, 88.5980° E",
+        tag: "CLEAR MOUNTAIN PASS"
+      },
+      terrain: {
+        url: "https://images.unsplash.com/photo-1465056836041-7f43ac27dcb5?auto=format&fit=crop&w=1000&q=80",
+        label: "⛰️ Gangtok Alpine Elevation DEM",
+        coords: "27.3320° N, 88.6020° E",
+        tag: "ALPINE RIDGE 3D MESH"
+      }
+    }
+  };
 
   const mapStyles = {
     cyberpunk: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
     voyager: 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json',
-    satellite: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json'
+    google_earth: {
+      version: 8,
+      sources: {
+        'google-earth': {
+          type: 'raster',
+          tiles: [
+            'https://mt0.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',
+            'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',
+            'https://mt2.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',
+            'https://mt3.google.com/vt/lyrs=y&x={x}&y={y}&z={z}'
+          ],
+          tileSize: 256,
+          attribution: 'Google Earth Satellite Imagery ©2026 Google'
+        }
+      },
+      layers: [
+        {
+          id: 'google-earth-layer',
+          type: 'raster',
+          source: 'google-earth',
+          minzoom: 0,
+          maxzoom: 22
+        }
+      ]
+    }
   };
 
   // High-Resolution Default Road Corridors
@@ -599,7 +820,7 @@
       style: mapStyles.cyberpunk,
       center: [88.5000, 27.0800],
       zoom: 10,
-      pitch: 45,
+      pitch: 55,
       bearing: -15,
       antialias: true
     });
@@ -607,14 +828,134 @@
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
 
     map.on('load', async () => {
+      // Setup Real 3D DEM Terrain Elevation & 3D Volumetric Extrusion Pillars
+      setup3DTerrainSource();
+      
       // Fetch Exact OSRM OpenStreetMap Road Polylines
       await fetchExactOSRMGeometries();
       renderMapLayers();
       renderVehicleMarkers();
       renderHazardMarkers();
+      render3DHazardPillars();
       selectSegment(segments[3]); // Segment Alpha-7
     });
   });
+
+  function setup3DTerrainSource() {
+    if (!map.getSource('terrain-dem')) {
+      map.addSource('terrain-dem', {
+        type: 'raster-dem',
+        tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+        encoding: 'terrarium',
+        tileSize: 256,
+        maxzoom: 15
+      });
+    }
+    const checkEl = document.getElementById('toggle3DTerrain');
+    if (!checkEl || checkEl.checked) {
+      map.setTerrain({ source: 'terrain-dem', exaggeration: currentExaggeration });
+    }
+  }
+
+  function toggle3DTerrainElevation(enabled) {
+    if (enabled) {
+      setup3DTerrainSource();
+      map.setTerrain({ source: 'terrain-dem', exaggeration: parseFloat(currentExaggeration) });
+      showToast(`⛰️ Real 3D DEM Terrain Enabled (${currentExaggeration}x Exaggeration)`);
+    } else {
+      map.setTerrain(null);
+      showToast("3D DEM Terrain Elevation Disabled");
+    }
+  }
+
+  function updateTerrainExaggeration(val) {
+    currentExaggeration = (parseFloat(val) / 10).toFixed(1);
+    const disp = document.getElementById('exagValDisplay');
+    if (disp) disp.innerText = currentExaggeration + 'x';
+
+    const checkEl = document.getElementById('toggle3DTerrain');
+    if (checkEl && checkEl.checked) {
+      map.setTerrain({ source: 'terrain-dem', exaggeration: parseFloat(currentExaggeration) });
+    }
+  }
+
+  function render3DHazardPillars() {
+    const pillarFeatures = hazardIncidents.map(inc => {
+      const delta = 0.0018;
+      return {
+        type: 'Feature',
+        properties: {
+          id: inc.id,
+          height: 1200,
+          base: 0,
+          color: '#f43f5e'
+        },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [inc.lng - delta, inc.lat - delta],
+            [inc.lng + delta, inc.lat - delta],
+            [inc.lng + delta, inc.lat + delta],
+            [inc.lng - delta, inc.lat + delta],
+            [inc.lng - delta, inc.lat - delta]
+          ]]
+        }
+      };
+    });
+
+    const geojson = { type: 'FeatureCollection', features: pillarFeatures };
+
+    if (map.getSource('hazard-3d-source')) {
+      map.getSource('hazard-3d-source').setData(geojson);
+    } else {
+      map.addSource('hazard-3d-source', { type: 'geojson', data: geojson });
+      map.addLayer({
+        id: 'hazard-3d-pillars',
+        type: 'fill-extrusion',
+        source: 'hazard-3d-source',
+        paint: {
+          'fill-extrusion-color': ['get', 'color'],
+          'fill-extrusion-height': ['get', 'height'],
+          'fill-extrusion-base': ['get', 'base'],
+          'fill-extrusion-opacity': 0.8
+        }
+      });
+    }
+  }
+
+  function toggle3DHazardPillars(enabled) {
+    if (map.getLayer('hazard-3d-pillars')) {
+      map.setLayoutProperty('hazard-3d-pillars', 'visibility', enabled ? 'visible' : 'none');
+    }
+  }
+
+  function toggle3DOrbit() {
+    const btn = document.getElementById('btnOrbit');
+    if (isOrbiting) {
+      isOrbiting = false;
+      cancelAnimationFrame(orbitAnimationFrame);
+      if (btn) {
+        btn.innerHTML = '<span class="material-symbols-outlined text-[14px]">3d_rotation</span> Orbit';
+        btn.className = "px-3 py-1 text-[11px] font-bold text-secondary hover:text-white transition-all rounded-xl border border-secondary/30 bg-secondary/10 flex items-center justify-center gap-1";
+      }
+      showToast("3D Orbit Rotation Stopped");
+    } else {
+      isOrbiting = true;
+      if (btn) {
+        btn.innerHTML = '<span class="material-symbols-outlined text-[14px] animate-spin">sync</span> Stop';
+        btn.className = "px-3 py-1 text-[11px] font-bold bg-secondary text-black rounded-xl shadow-md flex items-center justify-center gap-1";
+      }
+      map.easeTo({ pitch: 65, duration: 800 });
+      showToast("🌀 360° Mountain Camera Orbit Active");
+
+      function rotateStep() {
+        if (!isOrbiting) return;
+        map.setBearing((map.getBearing() + 0.35) % 360);
+        orbitAnimationFrame = requestAnimationFrame(rotateStep);
+      }
+      rotateStep();
+    }
+  }
 
   // Fetch Exact OSRM Road Geometry from OpenStreetMap Routing API
   async function fetchExactOSRMGeometries() {
@@ -769,6 +1110,7 @@
       if (!vehicleMarkers[v.id]) {
         const el = document.createElement('div');
         el.className = 'vehicle-marker';
+        el.setAttribute('role', 'button');
         el.innerHTML = `
           <div class="relative flex items-center justify-center w-6 h-6">
             <span class="absolute inline-flex h-full w-full rounded-full ${v.critical ? 'bg-rose-500/70 animate-ping' : 'bg-sky-400/50 animate-pulse'}"></span>
@@ -811,8 +1153,10 @@
 
   // Select Segment & Populate Sidepanel (EXACT MATCH of Uploaded Image)
   function selectSegment(seg) {
+    activeSelectedSeg = seg;
     const panel = document.getElementById('segmentPanel');
     panel.classList.remove('translate-x-[360px]');
+    panel.classList.remove('translate-x-full');
     document.getElementById('settingsDrawer').classList.add('hidden');
 
     document.getElementById('segmentTitle').innerText = seg.name.includes("Alpha-7") ? "Segment Alpha-7" : seg.id;
@@ -863,6 +1207,68 @@
       reportBadge.innerText = 'PENDING';
       reportBadge.className = 'absolute top-2 right-2 bg-amber-500 text-black px-2 py-0.5 rounded text-[10px] font-bold uppercase shadow';
     }
+
+    // Refresh Field Photo Gallery for selected road segment
+    switchFieldPhoto(activeCurrentPhotoType || 'land');
+  }
+
+  function switchFieldPhoto(type) {
+    activeCurrentPhotoType = type;
+    const segId = activeSelectedSeg ? activeSelectedSeg.id : "NH10_SEG_005";
+    const set = segmentPhotos[segId] || segmentPhotos["NH10_SEG_005"];
+    const p = set[type] || set["land"];
+
+    const img = document.getElementById('reportPhotoImg');
+    if (img) img.src = p.url;
+
+    const coordsBadge = document.getElementById('reportCoordsBadge');
+    if (coordsBadge) coordsBadge.innerText = p.coords;
+
+    const catLabel = document.getElementById('photoCategoryLabel');
+    if (catLabel) catLabel.innerText = p.label;
+
+    // Highlight tab styling
+    ['land', 'street', 'terrain'].forEach(t => {
+      const cap = t.charAt(0).toUpperCase() + t.slice(1);
+      const btn = document.getElementById(`photoTab${cap}`);
+      if (!btn) return;
+      if (t === type) {
+        btn.className = "py-1 rounded bg-secondary/20 text-secondary border border-secondary/30 font-bold transition-all";
+      } else {
+        btn.className = "py-1 rounded hover:text-white transition-all text-gray-400 border border-transparent";
+      }
+    });
+
+    showToast(`📷 Switched Field Photo to ${p.label}`);
+  }
+
+  function openPhotoInspectionModal() {
+    const segId = activeSelectedSeg ? activeSelectedSeg.id : "NH10_SEG_005";
+    const set = segmentPhotos[segId] || segmentPhotos["NH10_SEG_005"];
+    const p = set[activeCurrentPhotoType] || set["land"];
+
+    const modalTitle = document.getElementById('modalPhotoTitle');
+    if (modalTitle) modalTitle.innerText = `Field Photo EXIF Inspection — ${activeSelectedSeg ? activeSelectedSeg.name : 'Segment Alpha-7'}`;
+
+    const modalImg = document.getElementById('modalPhotoImg');
+    if (modalImg) modalImg.src = p.url;
+
+    const modalTag = document.getElementById('modalPhotoTag');
+    if (modalTag) modalTag.innerText = p.tag;
+
+    const modalGps = document.getElementById('modalGPSBadge');
+    if (modalGps) modalGps.innerText = `GPS: ${p.coords}`;
+
+    const riskScore = document.getElementById('modalRiskScore');
+    if (riskScore && activeSelectedSeg) {
+      riskScore.innerText = `${Math.round(activeSelectedSeg.hazard * 100)}% Risk Score`;
+    }
+
+    document.getElementById('photoInspectionModal').classList.remove('hidden');
+  }
+
+  function closePhotoInspectionModal() {
+    document.getElementById('photoInspectionModal').classList.add('hidden');
   }
 
   function setMapPerspective(type) {
@@ -1050,7 +1456,22 @@
   }
 
   function toggleSettingsDrawer() { document.getElementById('settingsDrawer').classList.toggle('hidden'); }
-  function closeSegmentPanel() { document.getElementById('segmentPanel').classList.add('translate-x-[360px]'); }
+  function closeSegmentPanel() { 
+    const panel = document.getElementById('segmentPanel');
+    panel.classList.add('translate-x-[360px]'); 
+    panel.classList.add('translate-x-full');
+  }
+  function toggleLayerCardCollapse() {
+    const body = document.getElementById('layerCardBody');
+    const icon = document.getElementById('layerCollapseIcon');
+    if (body.classList.contains('hidden')) {
+      body.classList.remove('hidden');
+      if (icon) icon.innerText = 'expand_less';
+    } else {
+      body.classList.add('hidden');
+      if (icon) icon.innerText = 'expand_more';
+    }
+  }
   function openNewMissionModal() { document.getElementById('newMissionModal').classList.remove('hidden'); }
   function closeNewMissionModal() { document.getElementById('newMissionModal').classList.add('hidden'); }
   function openHelpModal() { document.getElementById('helpModal').classList.remove('hidden'); }

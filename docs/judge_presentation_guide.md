@@ -17,7 +17,7 @@ In hilly, landslide-prone regions like Sikkim, Darjeeling, and Assam, traditiona
 
 ### How MargSetu Solves It:
 Rather than relying solely on post-event traffic reports, MargSetu implements **Predictive Multi-Modal Risk Scoring**:
-1. **Satellite & Terrain Ingestion:** Processes Digital Elevation Models (DEM) to calculate Slope Incline and Topographic Wetness Index (TWI).
+1. **Google Earth & Terrain Ingestion:** Ingests Google Earth High-Res 3D Satellite imagery and Google Earth Engine (GEE) Digital Elevation Models (DEM) to calculate Slope Incline (>30°), Aspect, and Topographic Wetness Index (TWI).
 2. **Real-Time Rainfall Decay (ARI):** Computes exponential decay-weighted cumulative 7-day Antecedent Precipitation Index ($ARI_{7d}$).
 3. **CPU-Native XGBoost Risk Classifier:** Predicts segment blockage probability ($p_{hazard} \in [0, 1]$).
 4. **Dynamic Edge Cost Mutation:** Automatically inflates edge weight in the routing graph using exponential penalty scaling:
@@ -34,7 +34,8 @@ Rather than relying solely on post-event traffic reports, MargSetu implements **
 | :--- | :--- | :--- |
 | **Machine Learning Engine** | Python, XGBoost, SHAP | CPU-native sub-10ms risk inference & tree SHAP feature attribution |
 | **GIS & Routing Backend** | FastAPI, NetworkX, OSRM / pgRouting | Dynamic edge-cost graph mutation and sub-50ms path recalculation |
-| **Control Room Dashboard** | Next.js / Vanilla JS, Leaflet.js, Deck.gl | High-contrast dark-mode control room theme with 2D/3D visualizers |
+| **Control Room Dashboard** | Vanilla JS / Tailwind, MapLibre 3D, Google Earth Satellite | High-contrast dark-mode control room theme with 3D DEM terrain elevation mesh, 360° camera orbit flythrough, 3D volumetric hazard columns, and Google Earth Satellite hybrid layers |
+| **Satellite & Terrain Engine** | Google Earth Engine (GEE), Terrarium 3D DEM, SRTM | High-res 3D DEM terrain mesh elevation, multi-perspective field verification photo gallery (Land / Street / Terrain), TWI, and slope gradient computation |
 | **Field Mobile / PWA App** | HTML5 PWA, Service Worker, IndexedDB | Offline-first sync manager designed for zero-connectivity rural mountain valleys |
 | **Database & Spatial Storage** | PostgreSQL + PostGIS | Efficient spatial bounding-box queries and road segment geometry storage |
 

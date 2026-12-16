@@ -64,36 +64,57 @@ def _find_index_html():
             return p
     return None
 
-frontend_public_dir = None
-for p in INDEX_HTML_CANDIDATES:
-    d = os.path.dirname(p)
-    if os.path.exists(d):
-        frontend_public_dir = d
-        break
+# Only the public assets folder: mounting the repo root exposed .env*, source and data files.
+frontend_public_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "frontend", "public"))
 
-if frontend_public_dir and os.path.exists(frontend_public_dir):
+if os.path.isdir(frontend_public_dir):
     try:
         app.mount("/static", StaticFiles(directory=frontend_public_dir), name="static")
     except Exception:
         pass
 
+from fastapi import Request
+from fastapi.responses import PlainTextResponse, Response
 from src.backend.html_content import INDEX_HTML_STR
+from src.backend import seo
+
+
+def _base_url(request: Request) -> str:
+    # Vercel terminates TLS at the edge; trust its forwarded proto/host for absolute URLs.
+    proto = request.headers.get("x-forwarded-proto", request.url.scheme)
+    host = request.headers.get("x-forwarded-host", request.headers.get("host", request.url.netloc))
+    return f"{proto}://{host}"
+
 
 @app.get("/dashboard", response_class=HTMLResponse)
 @app.get("/api/index.py", response_class=HTMLResponse)
 @app.get("/api", response_class=HTMLResponse)
 @app.get("/", response_class=HTMLResponse)
-def root_dashboard():
-
+def root_dashboard(request: Request):
+    content = INDEX_HTML_STR
     index_path = _find_index_html()
-    if index_path and os.path.exists(index_path):
+    if index_path:
         try:
             with open(index_path, "r", encoding="utf-8") as f:
                 content = f.read()
-            return HTMLResponse(content=content, status_code=200)
         except Exception:
             pass
-    return HTMLResponse(content=INDEX_HTML_STR, status_code=200)
+    return HTMLResponse(content=seo.inject(content, _base_url(request)), status_code=200)
+
+
+@app.get("/robots.txt", response_class=PlainTextResponse)
+def robots(request: Request):
+    return seo.robots_txt(_base_url(request))
+
+
+@app.get("/sitemap.xml")
+def sitemap(request: Request):
+    return Response(seo.sitemap_xml(_base_url(request)), media_type="application/xml")
+
+
+@app.get("/llms.txt", response_class=PlainTextResponse)
+def llms(request: Request):
+    return seo.llms_txt(_base_url(request))
 
 
 

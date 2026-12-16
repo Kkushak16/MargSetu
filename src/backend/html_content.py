@@ -48,6 +48,7 @@ INDEX_HTML_STR = """<!DOCTYPE html>
             "outline-variant": "rgba(255, 255, 255, 0.12)",
             "primary": "#ffffff",
             "secondary": "#38bdf8",
+            "on-secondary": "#082f49",
             "error": "#f43f5e",
             "warning": "#fbbf24",
             "safe": "#10b981"
@@ -88,52 +89,52 @@ INDEX_HTML_STR = """<!DOCTYPE html>
 <body class="h-screen w-screen relative select-none bg-background text-on-surface">
 
 <!-- Top Navigation Bar -->
-<header class="absolute top-0 left-0 right-0 h-14 bg-glass border-b border-outline-variant z-40 flex items-center justify-between px-4 shadow-xl">
+<header class="absolute top-0 left-0 right-0 h-14 bg-glass border-b border-outline-variant z-40 flex items-center justify-between px-2 sm:px-4 shadow-xl gap-2">
   <!-- Left Brand & Status -->
-  <div class="flex items-center gap-3">
+  <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
     <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-secondary to-blue-600 flex items-center justify-center shadow-[0_0_15px_rgba(56,189,248,0.4)]">
       <span class="material-symbols-outlined text-white text-[20px]">explore</span>
     </div>
     <div>
-      <div class="flex items-center gap-2">
-        <h1 id="titleHeader" class="text-sm font-extrabold tracking-wide text-white">MargSetu Command</h1>
-        <span class="bg-secondary/20 text-secondary text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border border-secondary/30">SIH26002</span>
-        <span class="bg-surface-variant text-on-surface-variant text-[10px] font-mono px-1.5 py-0.5 rounded border border-outline-variant">MDoNER GIS</span>
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <h1 id="titleHeader" class="text-xs sm:text-sm font-extrabold tracking-wide text-white whitespace-nowrap">MargSetu Command</h1>
+        <span class="hidden xs:inline-flex bg-secondary/20 text-secondary text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border border-secondary/30">SIH26002</span>
+        <span class="hidden sm:inline-flex bg-surface-variant text-on-surface-variant text-[10px] font-mono px-1.5 py-0.5 rounded border border-outline-variant">MDoNER GIS</span>
       </div>
     </div>
   </div>
 
   <!-- Center Search Bar (Geocodes ANY City / Region worldwide) -->
-  <div class="relative w-96">
-    <span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-[18px]">search</span>
+  <div class="relative flex-1 max-w-[140px] xs:max-w-[200px] sm:max-w-xs md:max-w-md transition-all">
+    <span class="material-symbols-outlined absolute left-2.5 top-2.5 text-on-surface-variant text-[16px] sm:text-[18px]">search</span>
     <input 
       id="globalSearchInput"
       type="text" 
-      placeholder="Search ANY city/sector (e.g. Shillong, Guwahati, Darjeeling, Gangtok)..." 
+      placeholder="Search city/sector..." 
       onkeydown="handleGlobalSearch(event)"
-      class="w-full bg-surface-variant/80 border border-outline-variant rounded-xl pl-9 pr-8 py-1.5 text-xs text-on-surface placeholder:text-on-surface-variant/60 outline-none focus:border-secondary transition-all"
+      class="w-full bg-surface-variant/80 border border-outline-variant rounded-xl pl-8 pr-7 sm:pl-9 sm:pr-8 py-1.5 text-xs text-on-surface placeholder:text-on-surface-variant/60 outline-none focus:border-secondary transition-all"
     />
-    <button onclick="triggerGlobalSearch()" class="absolute right-2 top-2 text-on-surface-variant hover:text-white">
-      <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+    <button onclick="triggerGlobalSearch()" aria-label="Search location" class="absolute right-1 top-1 w-7 h-7 flex items-center justify-center text-on-surface-variant hover:text-white">
+      <span class="material-symbols-outlined text-[16px] sm:text-[18px]">arrow_forward</span>
     </button>
   </div>
 
   <!-- Right Actions & Profile -->
-  <div class="flex items-center gap-3">
-    <button onclick="openTechStackModal()" class="flex items-center gap-1.5 bg-surface-variant hover:bg-surface-variant/80 border border-outline-variant px-3 py-1.5 rounded-xl text-xs font-semibold text-secondary transition-all" title="View Integrated Repositories & Tech Stack">
+  <div class="flex items-center gap-1 sm:gap-3 flex-shrink-0">
+    <button onclick="openTechStackModal()" class="hidden sm:flex items-center gap-1.5 bg-surface-variant hover:bg-surface-variant/80 border border-outline-variant px-3 py-1.5 rounded-xl text-xs font-semibold text-secondary transition-all" title="View Integrated Repositories & Tech Stack">
       <span class="material-symbols-outlined text-[16px]">code</span> Tech Stack Specs
     </button>
-    <button onclick="triggerSyncDown()" class="p-2 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="Sync Live GIS Queue">
-      <span id="syncIcon" class="material-symbols-outlined text-[20px]">sync</span>
+    <button onclick="triggerSyncDown()" class="p-1.5 sm:p-2 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="Sync Live GIS Queue">
+      <span id="syncIcon" class="material-symbols-outlined text-[18px] sm:text-[20px]">sync</span>
     </button>
-    <button onclick="toggleSettingsDrawer()" class="p-2 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="Control Room Settings">
-      <span class="material-symbols-outlined text-[20px]">settings</span>
+    <button onclick="toggleSettingsDrawer()" class="p-1.5 sm:p-2 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="Control Room Settings">
+      <span class="material-symbols-outlined text-[18px] sm:text-[20px]">settings</span>
     </button>
-    <button onclick="toggleNotificationsModal()" class="p-2 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors relative" title="Alerts">
-      <span class="material-symbols-outlined text-[20px]">notifications</span>
+    <button onclick="toggleNotificationsModal()" class="p-1.5 sm:p-2 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors relative" title="Alerts">
+      <span class="material-symbols-outlined text-[18px] sm:text-[20px]">notifications</span>
       <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error animate-ping"></span>
     </button>
-    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-sky-400 to-indigo-500 flex items-center justify-center font-bold text-xs border border-white/20 shadow">
+    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-sky-400 to-indigo-500 flex items-center justify-center font-bold text-[10px] sm:text-xs border border-white/20 shadow">
       MS
     </div>
   </div>
@@ -143,30 +144,30 @@ INDEX_HTML_STR = """<!DOCTYPE html>
 <div class="flex h-full pt-14 pb-11 relative overflow-hidden">
   
   <!-- Left Navigation Rail -->
-  <aside class="w-14 bg-glass border-r border-outline-variant z-30 flex flex-col items-center py-4 justify-between">
-    <div class="flex flex-col gap-4">
-      <button onclick="activateRailTab('layers')" class="p-2.5 text-secondary bg-secondary/15 rounded-xl border border-secondary/30 transition-all shadow-[0_0_10px_rgba(56,189,248,0.2)]" title="Map Layers">
-        <span class="material-symbols-outlined text-[20px]">layers</span>
+  <aside class="w-12 sm:w-14 bg-glass border-r border-outline-variant z-30 flex flex-col items-center py-3 sm:py-4 justify-between flex-shrink-0">
+    <div class="flex flex-col gap-3 sm:gap-4">
+      <button onclick="activateRailTab('layers')" class="p-2 sm:p-2.5 text-secondary bg-secondary/15 rounded-xl border border-secondary/30 transition-all shadow-[0_0_10px_rgba(56,189,248,0.2)]" title="Map Layers">
+        <span class="material-symbols-outlined text-[18px] sm:text-[20px]">layers</span>
       </button>
-      <button onclick="activateRailTab('vehicles')" class="p-2.5 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="Vehicle Convoy Telemetry">
-        <span class="material-symbols-outlined text-[20px]">local_shipping</span>
+      <button onclick="activateRailTab('vehicles')" class="p-2 sm:p-2.5 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="Vehicle Convoy Telemetry">
+        <span class="material-symbols-outlined text-[18px] sm:text-[20px]">local_shipping</span>
       </button>
-      <button onclick="activateRailTab('weather')" class="p-2.5 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="Rainfall & Cloudburst Radar">
-        <span class="material-symbols-outlined text-[20px]">thunderstorm</span>
+      <button onclick="activateRailTab('weather')" class="p-2 sm:p-2.5 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="Rainfall & Cloudburst Radar">
+        <span class="material-symbols-outlined text-[18px] sm:text-[20px]">thunderstorm</span>
       </button>
-      <button onclick="activateRailTab('analytics')" class="p-2.5 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="XGBoost Hazard Cutoffs">
-        <span class="material-symbols-outlined text-[20px]">tune</span>
+      <button onclick="activateRailTab('analytics')" class="p-2 sm:p-2.5 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="XGBoost Hazard Cutoffs">
+        <span class="material-symbols-outlined text-[18px] sm:text-[20px]">tune</span>
       </button>
-      <button onclick="activateRailTab('history')" class="p-2.5 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="24h Telemetry Replay">
-        <span class="material-symbols-outlined text-[20px]">history</span>
+      <button onclick="activateRailTab('history')" class="p-2 sm:p-2.5 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="24h Telemetry Replay">
+        <span class="material-symbols-outlined text-[18px] sm:text-[20px]">history</span>
       </button>
     </div>
-    <div class="flex flex-col gap-3">
-      <button onclick="openNewMissionModal()" class="w-10 h-10 rounded-xl bg-secondary text-on-secondary flex items-center justify-center hover:brightness-110 transition-all shadow-[0_0_15px_rgba(56,189,248,0.4)]" title="Compute Safe Bypass Route">
-        <span class="material-symbols-outlined text-[22px]">add</span>
+    <div class="flex flex-col gap-2.5 sm:gap-3">
+      <button onclick="openNewMissionModal()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-secondary text-on-secondary flex items-center justify-center hover:brightness-110 transition-all shadow-[0_0_15px_rgba(56,189,248,0.4)]" title="Compute Safe Bypass Route">
+        <span class="material-symbols-outlined text-[20px] sm:text-[22px]">add</span>
       </button>
       <button onclick="openHelpModal()" class="p-2 text-on-surface-variant hover:text-white hover:bg-surface-variant/50 rounded-xl transition-colors" title="User Guide">
-        <span class="material-symbols-outlined text-[20px]">help</span>
+        <span class="material-symbols-outlined text-[18px] sm:text-[20px]">help</span>
       </button>
     </div>
   </aside>
@@ -176,81 +177,86 @@ INDEX_HTML_STR = """<!DOCTYPE html>
     <div id="map" class="w-full h-full"></div>
 
     <!-- Top Left Overlay Card: Map Layers & Styles -->
-    <div class="absolute top-5 left-5 z-20 w-64 bg-glass border border-outline-variant p-4 rounded-2xl shadow-2xl flex flex-col gap-3">
-      <div class="flex justify-between items-center border-b border-outline-variant/60 pb-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-on-surface flex items-center gap-2">
-          <span class="material-symbols-outlined text-[16px] text-secondary">layers</span> Map Layers & Styles
+    <div id="layerCard" class="absolute top-2 left-2 sm:top-5 sm:left-5 z-20 w-52 sm:w-64 bg-glass border border-outline-variant p-3 sm:p-4 rounded-2xl shadow-2xl flex flex-col gap-2 sm:gap-3 max-h-[75vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-outline-variant/60 pb-2 cursor-pointer" onclick="toggleLayerCardCollapse()">
+        <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-on-surface flex items-center gap-1.5 sm:gap-2">
+          <span class="material-symbols-outlined text-[14px] sm:text-[16px] text-secondary">layers</span> Map Layers
         </span>
-        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-      </div>
-
-      <!-- Map Style Selector -->
-      <div>
-        <label class="text-[11px] font-semibold text-on-surface-variant mb-1 block">Vector Map Style</label>
-        <select onchange="changeMapStyle(this.value)" class="w-full bg-surface-variant border border-outline-variant rounded-xl p-2 text-xs text-white outline-none focus:border-secondary cursor-pointer">
-          <option value="cyberpunk" selected>Cyberpunk Dark Mode</option>
-          <option value="voyager">Vivid Colorful Vector</option>
-          <option value="satellite">Satellite Hybrid</option>
-        </select>
-      </div>
-
-      <!-- Quick Preset Regions -->
-      <div>
-        <label class="text-[11px] font-semibold text-on-surface-variant mb-1 block">Explore North-East Corridors</label>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button onclick="jumpToRegion('Siliguri - Gangtok', 27.08, 88.50)" class="bg-surface-variant/60 hover:bg-surface-variant border border-outline-variant text-[11px] py-1 rounded-lg text-secondary font-medium">Sikkim NH10</button>
-          <button onclick="jumpToRegion('Shillong Corridor', 25.57, 91.88)" class="bg-surface-variant/60 hover:bg-surface-variant border border-outline-variant text-[11px] py-1 rounded-lg text-secondary font-medium">Meghalaya</button>
-          <button onclick="jumpToRegion('Guwahati Pass', 26.14, 91.73)" class="bg-surface-variant/60 hover:bg-surface-variant border border-outline-variant text-[11px] py-1 rounded-lg text-secondary font-medium">Assam</button>
-          <button onclick="jumpToRegion('Darjeeling Hill Road', 27.03, 88.26)" class="bg-surface-variant/60 hover:bg-surface-variant border border-outline-variant text-[11px] py-1 rounded-lg text-secondary font-medium">Darjeeling</button>
+        <div class="flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="layerCollapseIcon" class="material-symbols-outlined text-[16px] text-gray-400 sm:hidden">expand_less</span>
         </div>
       </div>
 
-      <!-- Layer Toggles -->
-      <div class="flex flex-col gap-1.5 pt-1">
-        <label class="flex items-center justify-between px-2 py-1.5 hover:bg-surface-variant/50 rounded-lg cursor-pointer transition-colors">
-          <span class="text-xs font-medium text-on-surface flex items-center gap-2">
-            <span class="material-symbols-outlined text-[16px] text-secondary">alt_route</span> Road Corridors
-          </span>
-          <input checked class="accent-secondary w-4 h-4 cursor-pointer" id="toggleRoads" type="checkbox" onchange="toggleRoadLayer(this.checked)"/>
-        </label>
+      <div id="layerCardBody" class="flex flex-col gap-2 sm:gap-3">
+        <!-- Map Style Selector -->
+        <div>
+          <label class="text-[10px] sm:text-[11px] font-semibold text-on-surface-variant mb-1 block">Vector Map Style</label>
+          <select aria-label="Map style" onchange="changeMapStyle(this.value)" class="w-full bg-surface-variant border border-outline-variant rounded-xl p-1.5 sm:p-2 text-[11px] sm:text-xs text-white outline-none focus:border-secondary cursor-pointer">
+            <option value="cyberpunk" selected>Cyberpunk Dark Mode</option>
+            <option value="voyager">Vivid Colorful Vector</option>
+            <option value="satellite">Satellite Hybrid</option>
+          </select>
+        </div>
 
-        <label class="flex items-center justify-between px-2 py-1.5 hover:bg-surface-variant/50 rounded-lg cursor-pointer transition-colors">
-          <span class="text-xs font-medium text-on-surface flex items-center gap-2">
-            <span class="material-symbols-outlined text-[16px] text-secondary">local_shipping</span> Active Convoys
-          </span>
-          <input checked class="accent-secondary w-4 h-4 cursor-pointer" id="toggleConvoys" type="checkbox" onchange="toggleConvoyLayer(this.checked)"/>
-        </label>
+        <!-- Quick Preset Regions -->
+        <div>
+          <label class="text-[10px] sm:text-[11px] font-semibold text-on-surface-variant mb-1 block">Explore North-East Corridors</label>
+          <div class="grid grid-cols-2 gap-1 sm:gap-1.5">
+            <button onclick="jumpToRegion('Siliguri - Gangtok', 27.08, 88.50)" class="bg-surface-variant/60 hover:bg-surface-variant border border-outline-variant text-[10px] sm:text-[11px] py-1 rounded-lg text-secondary font-medium truncate">Sikkim NH10</button>
+            <button onclick="jumpToRegion('Shillong Corridor', 25.57, 91.88)" class="bg-surface-variant/60 hover:bg-surface-variant border border-outline-variant text-[10px] sm:text-[11px] py-1 rounded-lg text-secondary font-medium truncate">Meghalaya</button>
+            <button onclick="jumpToRegion('Guwahati Pass', 26.14, 91.73)" class="bg-surface-variant/60 hover:bg-surface-variant border border-outline-variant text-[10px] sm:text-[11px] py-1 rounded-lg text-secondary font-medium truncate">Assam</button>
+            <button onclick="jumpToRegion('Darjeeling Hill Road', 27.03, 88.26)" class="bg-surface-variant/60 hover:bg-surface-variant border border-outline-variant text-[10px] sm:text-[11px] py-1 rounded-lg text-secondary font-medium truncate">Darjeeling</button>
+          </div>
+        </div>
+
+        <!-- Layer Toggles -->
+        <div class="flex flex-col gap-1 pt-1">
+          <label class="flex items-center justify-between px-1.5 py-1 sm:py-1.5 hover:bg-surface-variant/50 rounded-lg cursor-pointer transition-colors">
+            <span class="text-[11px] sm:text-xs font-medium text-on-surface flex items-center gap-1.5 sm:gap-2">
+              <span class="material-symbols-outlined text-[14px] sm:text-[16px] text-secondary">alt_route</span> Road Corridors
+            </span>
+            <input checked class="accent-secondary w-3.5 h-3.5 sm:w-4 sm:h-4 cursor-pointer" id="toggleRoads" type="checkbox" onchange="toggleRoadLayer(this.checked)"/>
+          </label>
+
+          <label class="flex items-center justify-between px-1.5 py-1 sm:py-1.5 hover:bg-surface-variant/50 rounded-lg cursor-pointer transition-colors">
+            <span class="text-[11px] sm:text-xs font-medium text-on-surface flex items-center gap-1.5 sm:gap-2">
+              <span class="material-symbols-outlined text-[14px] sm:text-[16px] text-secondary">local_shipping</span> Active Convoys
+            </span>
+            <input checked class="accent-secondary w-3.5 h-3.5 sm:w-4 sm:h-4 cursor-pointer" id="toggleConvoys" type="checkbox" onchange="toggleConvoyLayer(this.checked)"/>
+          </label>
+        </div>
       </div>
     </div>
 
     <!-- Bottom Right Controls: 2D/3D & Replay Slider -->
-    <div class="absolute bottom-16 right-5 z-20 flex items-end gap-3">
+    <div class="absolute bottom-12 sm:bottom-16 right-2 sm:right-5 z-20 flex items-end gap-2 sm:gap-3 max-w-[calc(100vw-16px)]">
       <!-- 2D / 3D Perspective Buttons -->
-      <div class="flex flex-col bg-glass border border-outline-variant rounded-2xl overflow-hidden p-1 shadow-2xl gap-1">
-        <button id="btn2D" onclick="setMapPerspective('2d')" class="px-3.5 py-1.5 text-xs font-bold bg-secondary text-on-secondary rounded-xl shadow-md transition-all">2D</button>
-        <button id="btn3D" onclick="setMapPerspective('3d')" class="px-3.5 py-1.5 text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors rounded-xl">3D</button>
+      <div class="flex flex-col bg-glass border border-outline-variant rounded-2xl overflow-hidden p-1 shadow-2xl gap-1 flex-shrink-0">
+        <button id="btn2D" onclick="setMapPerspective('2d')" class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold bg-secondary text-on-secondary rounded-xl shadow-md transition-all">2D</button>
+        <button id="btn3D" onclick="setMapPerspective('3d')" class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-on-surface-variant hover:text-primary transition-colors rounded-xl">3D</button>
       </div>
 
       <!-- 24h Telemetry Replay Bar -->
-      <div class="bg-glass border border-outline-variant p-3.5 rounded-2xl flex items-center gap-3.5 w-80 shadow-2xl">
+      <div class="bg-glass border border-outline-variant p-2.5 sm:p-3.5 rounded-2xl flex items-center gap-2.5 sm:gap-3.5 w-60 sm:w-80 shadow-2xl">
         <button onclick="toggleReplayAnimation()" class="text-on-surface hover:text-secondary transition-colors flex-shrink-0" title="Play / Pause Replay">
-          <span id="playIcon" class="material-symbols-outlined text-[26px]">play_circle</span>
+          <span id="playIcon" class="material-symbols-outlined text-[22px] sm:text-[26px]">play_circle</span>
         </button>
-        <div class="flex-1 flex flex-col gap-1.5">
-          <div class="flex justify-between text-[11px] font-mono text-on-surface-variant">
-            <span>24h Telemetry Replay</span>
-            <span id="timeValDisplay" class="text-secondary font-bold">LIVE</span>
+        <div class="flex-1 flex flex-col gap-1">
+          <div class="flex justify-between text-[10px] sm:text-[11px] font-mono text-on-surface-variant">
+            <span class="truncate">24h Telemetry</span>
+            <span id="timeValDisplay" class="text-secondary font-bold ml-1">LIVE</span>
           </div>
           <div class="relative h-2 bg-surface-variant/80 rounded-full w-full overflow-hidden flex items-center">
             <div id="replayProgress" class="absolute left-0 top-0 h-full bg-secondary rounded-full w-full transition-all"></div>
-            <input id="replaySlider" type="range" min="0" max="24" value="24" class="absolute inset-0 w-full opacity-0 cursor-pointer" oninput="handleReplayScrub(this.value)"/>
+            <input id="replaySlider" aria-label="Hazard replay timeline (hours)" type="range" min="0" max="24" value="24" class="absolute inset-0 w-full opacity-0 cursor-pointer" oninput="handleReplayScrub(this.value)"/>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Right Sidepanel: Segment Alpha-7 (EXACT MATCH of Uploaded Image) -->
-    <aside id="segmentPanel" class="absolute top-5 right-5 bottom-16 w-80 bg-[#141416] border border-outline-variant rounded-2xl z-30 flex flex-col shadow-2xl overflow-hidden transition-transform duration-300">
+    <aside id="segmentPanel" class="absolute top-14 sm:top-5 right-0 sm:right-5 bottom-12 sm:bottom-16 w-full xs:w-80 bg-[#141416] border-t sm:border border-outline-variant rounded-t-2xl sm:rounded-2xl z-30 flex flex-col shadow-2xl overflow-hidden transition-transform duration-300 translate-x-[360px] translate-x-full">
       <!-- Header -->
       <div class="p-4 border-b border-outline-variant flex justify-between items-center bg-[#111113]">
         <div class="flex items-center gap-2">
@@ -324,7 +330,7 @@ INDEX_HTML_STR = """<!DOCTYPE html>
           </div>
 
           <div class="relative h-36 w-full rounded-lg overflow-hidden border border-white/10">
-            <img id="reportPhotoImg" alt="Landslide field verification photo" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1541888946425-d0fbb186a5b2?auto=format&fit=crop&w=600&q=80"/>
+            <img id="reportPhotoImg" alt="Landslide field verification photo" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1434394354979-a235cd36269d?auto=format&fit=crop&w=600&q=80"/>
             <div id="reportCoordsBadge" class="absolute bottom-2 left-2 bg-black/85 px-2.5 py-1 rounded-md text-[10px] font-mono text-white border border-white/15 backdrop-blur-sm">
               25.57°N, 91.88°E
             </div>
@@ -774,6 +780,7 @@ INDEX_HTML_STR = """<!DOCTYPE html>
       if (!vehicleMarkers[v.id]) {
         const el = document.createElement('div');
         el.className = 'vehicle-marker';
+        el.setAttribute('role', 'button');
         el.innerHTML = `
           <div class="relative flex items-center justify-center w-6 h-6">
             <span class="absolute inline-flex h-full w-full rounded-full ${v.critical ? 'bg-rose-500/70 animate-ping' : 'bg-sky-400/50 animate-pulse'}"></span>
@@ -818,6 +825,7 @@ INDEX_HTML_STR = """<!DOCTYPE html>
   function selectSegment(seg) {
     const panel = document.getElementById('segmentPanel');
     panel.classList.remove('translate-x-[360px]');
+    panel.classList.remove('translate-x-full');
     document.getElementById('settingsDrawer').classList.add('hidden');
 
     document.getElementById('segmentTitle').innerText = seg.name.includes("Alpha-7") ? "Segment Alpha-7" : seg.id;
@@ -1055,7 +1063,22 @@ INDEX_HTML_STR = """<!DOCTYPE html>
   }
 
   function toggleSettingsDrawer() { document.getElementById('settingsDrawer').classList.toggle('hidden'); }
-  function closeSegmentPanel() { document.getElementById('segmentPanel').classList.add('translate-x-[360px]'); }
+  function closeSegmentPanel() { 
+    const panel = document.getElementById('segmentPanel');
+    panel.classList.add('translate-x-[360px]'); 
+    panel.classList.add('translate-x-full');
+  }
+  function toggleLayerCardCollapse() {
+    const body = document.getElementById('layerCardBody');
+    const icon = document.getElementById('layerCollapseIcon');
+    if (body.classList.contains('hidden')) {
+      body.classList.remove('hidden');
+      if (icon) icon.innerText = 'expand_less';
+    } else {
+      body.classList.add('hidden');
+      if (icon) icon.innerText = 'expand_more';
+    }
+  }
   function openNewMissionModal() { document.getElementById('newMissionModal').classList.remove('hidden'); }
   function closeNewMissionModal() { document.getElementById('newMissionModal').classList.add('hidden'); }
   function openHelpModal() { document.getElementById('helpModal').classList.remove('hidden'); }

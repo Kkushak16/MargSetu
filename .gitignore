@@ -14,6 +14,8 @@ env/
 # Model artifacts / temp outputs
 *.png
 *.jpg
+!docs/images/*.png
+!src/frontend/public/og-image.png
 .DS_Store
 
 # Data files (keep samples in data/ if needed)
